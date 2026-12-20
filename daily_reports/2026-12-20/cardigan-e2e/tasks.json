@@ -1,0 +1,80 @@
+{
+  "case": "cardigan-s01",
+  "assets": {
+    "person": {
+      "path": "../p0-2/ref1.jpeg",
+      "sha256": "2040dde3fc8f477b1bef362bbd4a0e54c1df45b28e5a7b08a1010b2d46ea1bfa"
+    },
+    "garment": {
+      "path": "../p0-2/garment.jpeg",
+      "sha256": "0af978aff25e6331884d27a510ff94368f741dcc906410d456e14839fc794d14"
+    }
+  },
+  "tasks": [
+    {
+      "id": "tryon",
+      "track": "A",
+      "inputs": [
+        "person",
+        "garment"
+      ],
+      "instruction": "Edit image 1. Replace only the upper garment with the exact white cardigan from image 2. Match the seven yellow center buttons, two additional buttons on the pointed split hem, yellow cuffs and relaxed fit. Close the placket. Keep original face, hair, hands, white lace skirt, bag, pose, background and framing. No leopard print. Return one realistic photograph.",
+      "target": "仅换上衣，保留原场景",
+      "preserve": [
+        "同一人物、发型、姿势、白色蕾丝裙与提包",
+        "白色开衫、黄色袖口、门襟七颗黄扣、尖角下摆两颗黄扣，无豹纹迁入"
+      ],
+      "engine": "gemini-nano-banana-3"
+    },
+    {
+      "id": "light",
+      "track": "B",
+      "inputs": [
+        "tryon"
+      ],
+      "instruction": "Relight this exact fashion photograph with soft directional late afternoon light coming from the upper left. Add a subtle warm glow to hair, face and soft highlights on the knit, gentle dimensional shadows to the right. Preserve neutral white fabric and fine texture. No new objects. Keep the original plain studio background and framing. Do not change the face, expression, sunglasses, hairstyle, hands, yellow cuffs, button count, pointed hem, skirt or bag. Return a single photograph.",
+      "target": "左上方暖光，白色面料不过曝",
+      "preserve": [
+        "同一人物、发型、姿势、白色蕾丝裙与提包",
+        "白色开衫、黄色袖口、门襟七颗黄扣、尖角下摆两颗黄扣，无豹纹迁入"
+      ],
+      "engine": "gemini-nano-banana-3"
+    },
+    {
+      "id": "scene",
+      "track": "B",
+      "inputs": [
+        "light"
+      ],
+      "instruction": "Replace only the studio background with a minimalist sunlit Mediterranean limestone courtyard, pale travertine arches receding on the right, soft olive branch shadows on the left wall, warm side lighting from upper left. Elegant editorial fashion photography, naturally blurred background, subtle realistic shadows. The entire model, skin, hair, face, garment, yellow buttons, yellow cuffs, hands, lace skirt and bag must stay unchanged, at identical coordinates. Do not crop or zoom. No text.",
+      "target": "石灰岩庭院，主体边缘和投影自然",
+      "preserve": [
+        "同一人物、发型、姿势、白色蕾丝裙与提包",
+        "白色开衫、黄色袖口、门襟七颗黄扣、尖角下摆两颗黄扣，无豹纹迁入"
+      ],
+      "engine": "gemini-nano-banana-3"
+    },
+    {
+      "id": "poster",
+      "track": "B",
+      "inputs": [
+        "scene"
+      ],
+      "instruction": {
+        "headline": "Soft Light",
+        "collection": "THE KNIT EDIT",
+        "caption": "01    /    CARDIGAN",
+        "size": [
+          1200,
+          1500
+        ]
+      },
+      "target": "标题与版式正确，照片内部像素不变",
+      "preserve": [
+        "同一人物、发型、姿势、白色蕾丝裙与提包",
+        "白色开衫、黄色袖口、门襟七颗黄扣、尖角下摆两颗黄扣，无豹纹迁入"
+      ],
+      "engine": "layout"
+    }
+  ]
+}

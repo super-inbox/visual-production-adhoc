@@ -1,0 +1,55 @@
+{
+  "binding": {
+    "task": {
+      "id": "tryon",
+      "track": "A",
+      "inputs": [
+        "person",
+        "garment"
+      ],
+      "instruction": "Edit image 1. Replace only the upper garment with the exact white cardigan from image 2. Match the seven yellow center buttons, two additional buttons on the pointed split hem, yellow cuffs and relaxed fit. Close the placket. Keep original face, hair, hands, white lace skirt, bag, pose, background and framing. No leopard print. Return one realistic photograph.",
+      "target": "仅换上衣，保留原场景",
+      "preserve": [
+        "同一人物、发型、姿势、白色蕾丝裙与提包",
+        "白色开衫、黄色袖口、门襟七颗黄扣、尖角下摆两颗黄扣，无豹纹迁入"
+      ],
+      "engine": "gemini-nano-banana-3"
+    },
+    "hashes": [
+      "2040dde3fc8f477b1bef362bbd4a0e54c1df45b28e5a7b08a1010b2d46ea1bfa",
+      "0af978aff25e6331884d27a510ff94368f741dcc906410d456e14839fc794d14"
+    ]
+  },
+  "file": "tryon.jpg",
+  "sha256": "a29486ab1a8d32eb610f022e9ac22521936301f3725635a9936e895a2cb4085d",
+  "size": [
+    864,
+    1157
+  ],
+  "seconds": 11.47,
+  "usage": {
+    "total_tokens": 3883,
+    "total_input_tokens": 2317,
+    "input_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 2240
+      },
+      {
+        "modality": "text",
+        "tokens": 77
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 446,
+    "initial_input_tokens": 2317
+  }
+}

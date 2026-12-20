@@ -1,0 +1,53 @@
+{
+  "binding": {
+    "task": {
+      "id": "light",
+      "track": "B",
+      "inputs": [
+        "tryon"
+      ],
+      "instruction": "Relight this exact fashion photograph with soft directional late afternoon light coming from the upper left. Add a subtle warm glow to hair, face and soft highlights on the knit, gentle dimensional shadows to the right. Preserve neutral white fabric and fine texture. No new objects. Keep the original plain studio background and framing. Do not change the face, expression, sunglasses, hairstyle, hands, yellow cuffs, button count, pointed hem, skirt or bag. Return a single photograph.",
+      "target": "左上方暖光，白色面料不过曝",
+      "preserve": [
+        "同一人物、发型、姿势、白色蕾丝裙与提包",
+        "白色开衫、黄色袖口、门襟七颗黄扣、尖角下摆两颗黄扣，无豹纹迁入"
+      ],
+      "engine": "gemini-nano-banana-3"
+    },
+    "hashes": [
+      "a29486ab1a8d32eb610f022e9ac22521936301f3725635a9936e895a2cb4085d"
+    ]
+  },
+  "file": "light.jpg",
+  "sha256": "25d06ab7e53ac50dee6fe9e6e755859d8025bff271be9346739c4ca86c97f499",
+  "size": [
+    864,
+    1157
+  ],
+  "seconds": 12.42,
+  "usage": {
+    "total_tokens": 3020,
+    "total_input_tokens": 1215,
+    "input_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      },
+      {
+        "modality": "text",
+        "tokens": 95
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 685,
+    "initial_input_tokens": 1215
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "binding": {
+    "task": {
+      "id": "scene",
+      "track": "B",
+      "inputs": [
+        "light"
+      ],
+      "instruction": "Replace only the studio background with a minimalist sunlit Mediterranean limestone courtyard, pale travertine arches receding on the right, soft olive branch shadows on the left wall, warm side lighting from upper left. Elegant editorial fashion photography, naturally blurred background, subtle realistic shadows. The entire model, skin, hair, face, garment, yellow buttons, yellow cuffs, hands, lace skirt and bag must stay unchanged, at identical coordinates. Do not crop or zoom. No text.",
+      "target": "石灰岩庭院，主体边缘和投影自然",
+      "preserve": [
+        "同一人物、发型、姿势、白色蕾丝裙与提包",
+        "白色开衫、黄色袖口、门襟七颗黄扣、尖角下摆两颗黄扣，无豹纹迁入"
+      ],
+      "engine": "gemini-nano-banana-3"
+    },
+    "hashes": [
+      "25d06ab7e53ac50dee6fe9e6e755859d8025bff271be9346739c4ca86c97f499"
+    ]
+  },
+  "file": "scene.jpg",
+  "sha256": "5d3a0b5bde14ca452536f8bbfb24f10d2d37ac70e465bf6b62bb478b15c8ead4",
+  "size": [
+    864,
+    1157
+  ],
+  "seconds": 12.08,
+  "usage": {
+    "total_tokens": 3000,
+    "total_input_tokens": 1213,
+    "input_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      },
+      {
+        "modality": "text",
+        "tokens": 93
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 667,
+    "initial_input_tokens": 1213
+  }
+}

@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>开衫样片 · 四阶段验收</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f1e9;color:#302e27;font:15px/1.6 system-ui,sans-serif}header,main,nav{max-width:1480px;margin:auto;padding:24px 4%}h1{font:italic 52px Georgia;margin:8px 0}small{letter-spacing:.13em;color:#806341}nav{position:sticky;top:0;background:#302e27;color:white;display:flex;gap:8px;flex-wrap:wrap;padding-block:12px;align-items:center;z-index:2}button,select,input{color:#302e27;background:white;border:1px solid #d5c9b7;border-radius:5px;padding:8px;font:inherit;min-width:0}button,select{cursor:pointer}button:hover,.on{background:#f0d58a}#counter{margin-left:auto}section{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}figure{margin:0;min-width:0;background:white;border-radius:8px;overflow:hidden}img{width:100%;height:clamp(240px,33vw,510px);object-fit:contain;background:#e7e1d7;display:block;cursor:zoom-in}figcaption,footer{padding:12px}footer{display:grid;gap:9px}h2{font-size:21px}p{max-width:950px}summary{cursor:pointer}dialog{padding:0;border:0;width:97vw;height:95vh;max-width:none;background:#161616}dialog img{height:100%;background:#161616}dialog img.big{width:165%;height:auto;cursor:zoom-out}dialog button{position:fixed;right:4%;top:5%}#focus section{grid-template-columns:repeat(3,1fr)}#focus img{height:clamp(300px,39vw,610px)}@media(max-width:800px){section,#focus section{grid-template-columns:repeat(2,1fr)}nav button{font-size:12px}#counter{margin:0}footer{padding:6px}input,select{font-size:13px}}
+</style>
+<header><small>VISUAL PRODUCTION　 /　 CARDIGAN 01</small><h1>Soft Light</h1>开衫试穿与视觉优化　·　选择阶段可对照上一步。点击图片放大，再点切换倍率。</header>
+<nav><button class="on">全流程</button><span id="counter"></span><button id="export">导出判定</button></nav>
+<main><div id="focus"></div><h2>逐步验收</h2><section id="cards"></section><p>技术检查仅覆盖文件、画幅、图像变化和海报嵌图。请核对面部、手、白裙、黄袖口、7+2 扣和背景边缘。判定保存在本机，导出后可交接。</p></main>
+<dialog><button>关闭 ×</button><img alt="原图"></dialog>
+<script>
+const {results,images,tasks}=__PAYLOAD__
+const $=s=>document.querySelector(s),titles=['A · 换装','B1 · 光影','B2 · 背景','B3 · 海报'],key='vp-'+results.map(r=>r.sha256).join('-')
+let reviews=JSON.parse(localStorage.getItem(key)||'{}')
+function pic(id,label){let f=document.createElement('figure'),c=document.createElement('figcaption'),im=new Image();c.textContent=label;im.src=images[id];im.alt=label;im.onclick=()=>{let d=$('dialog'),a=$('dialog img');a.className='';a.src=im.src;d.showModal();d.scrollTo(0,0)};f.append(c,im);return f}
+function count(){$('#counter').textContent='已审 '+Object.values(reviews).filter(v=>v.status!=='未审').length+' / 4'}
+function focusStep(i){let el=$('#focus');el.replaceChildren();document.querySelectorAll('nav button:not(#export)').forEach((b,j)=>b.classList.toggle('on',j===i+1))
+if(i>=0){let r=results[i],p=document.createElement('p');p.textContent=[tasks[i].target,...tasks[i].preserve].join(' · ');let s=document.createElement('section');s.append(pic(tasks[i].inputs[0],i?'上一步':'原人物'),pic('garment','原商品'),pic(r.id,titles[i]));el.append(p,s)}
+window.scrollTo(0,0)}
+$('nav button').onclick=()=>focusStep(-1)
+results.forEach((r,i)=>{let b=document.createElement('button');b.textContent=titles[i];b.onclick=()=>focusStep(i);$('nav').insertBefore(b,$('#counter'))
+let f=pic(r.id,titles[i]),foot=document.createElement('footer');foot.innerHTML='<small></small><span></span><select aria-label="验收"><option>未审</option><option>通过</option><option>返修</option><option>待确认</option></select><input aria-label="复核备注" placeholder="修改意见"><details><summary>执行记录</summary><p></p></details>'
+let [m,t,s,n,d]=foot.children;m.textContent=r.size.join(' × ')+' · '+r.seconds+' s';t.textContent=tasks[i].target;d.querySelector('p').textContent=(r.status==='technical_fail'?'技术检查失败':'技术检查通过，待目审')+'。'+JSON.stringify(tasks[i].instruction);s.value=reviews[r.id]?.status||'未审';n.value=reviews[r.id]?.note||'';foot.oninput=()=>{reviews[r.id]={status:s.value,note:n.value};localStorage.setItem(key,JSON.stringify(reviews));count()};f.append(foot);$('#cards').append(f)})
+count();$('dialog button').onclick=()=>$('dialog').close();$('dialog img').onclick=e=>e.target.classList.toggle('big')
+$('#export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({results,reviews},null,2)],{type:'application/json'}));a.download='cardigan-verdict.json';a.click()}
+</script></html>

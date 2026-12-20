@@ -1,0 +1,44 @@
+{
+  "binding": {
+    "task": {
+      "id": "poster",
+      "track": "B",
+      "inputs": [
+        "scene"
+      ],
+      "instruction": {
+        "headline": "Soft Light",
+        "collection": "THE KNIT EDIT",
+        "caption": "01    /    CARDIGAN",
+        "size": [
+          1200,
+          1500
+        ]
+      },
+      "target": "标题与版式正确，照片内部像素不变",
+      "preserve": [
+        "同一人物、发型、姿势、白色蕾丝裙与提包",
+        "白色开衫、黄色袖口、门襟七颗黄扣、尖角下摆两颗黄扣，无豹纹迁入"
+      ],
+      "engine": "layout"
+    },
+    "hashes": [
+      "5d3a0b5bde14ca452536f8bbfb24f10d2d37ac70e465bf6b62bb478b15c8ead4"
+    ]
+  },
+  "file": "poster.png",
+  "sha256": "7adcfa50dab1fc565d2a4e0dfb93c18a57d6a2eb2590a7c07f283a45837ee3e5",
+  "size": [
+    1200,
+    1500
+  ],
+  "seconds": 1.04,
+  "usage": {
+    "photo_box": [
+      168,
+      233,
+      1032,
+      1390
+    ]
+  }
+}
