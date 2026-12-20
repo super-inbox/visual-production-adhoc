@@ -1,0 +1,47 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Edit image 1. Replace only the upper garment with the exact cardigan from image 2. Keep it closed, no visible inner garment. Match the neckline, buttons, knit, cuffs and hem tab. Preserve the person, face, hair, pose, hands, lower clothing, framing and background of image 1. Return a single photorealistic image. Image 3 is the provided edit mask. Edit clothing within white, protect black. Preserve skin and skirt.",
+  "inputs": [
+    {
+      "path": "model-ref.jpeg",
+      "sha256": "2040dde3fc8f477b1bef362bbd4a0e54c1df45b28e5a7b08a1010b2d46ea1bfa"
+    },
+    {
+      "path": "crop.jpg",
+      "sha256": "b6130ce5028a2e3a40d2919ae97c6dc3787ba17e42456f7b2bdecf2baba0a0f1"
+    },
+    {
+      "path": "mask2.png",
+      "sha256": "d0ddeb6ac4bff09640736e091a19c825eba923e6a6ec5353c2c626edc133bb66"
+    }
+  ],
+  "output": "P02.jpg",
+  "sha256": "b04ba21c838c8023f9bb71426be796cfac8449bb48c0d66b160c08614c8d4f14",
+  "seconds": 26.1,
+  "usage": {
+    "total_tokens": 6746,
+    "total_input_tokens": 3454,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 94
+      },
+      {
+        "modality": "image",
+        "tokens": 3360
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2172,
+    "initial_input_tokens": 3454
+  },
+  "store": false
+}

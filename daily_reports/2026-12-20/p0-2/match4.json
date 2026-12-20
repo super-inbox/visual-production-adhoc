@@ -1,0 +1,39 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Change the upper body clothing on the right person to match the white cardigan on the left. Keep the right person face, hair, pose and background unchanged.",
+  "inputs": [
+    {
+      "path": "pair.png",
+      "sha256": "7a4f0de52efb569427b7ec444c733b796c09b17854e4ea60d691a3668c11cc96"
+    }
+  ],
+  "output": "match4.jpg",
+  "sha256": "4ac17d1269efc981762a089acc826cd71696e896ddfec0e1b7a96f2eff8ae1c5",
+  "seconds": 14.1,
+  "usage": {
+    "total_tokens": 3571,
+    "total_input_tokens": 1152,
+    "input_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      },
+      {
+        "modality": "text",
+        "tokens": 32
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 1299,
+    "initial_input_tokens": 1152
+  },
+  "store": false
+}

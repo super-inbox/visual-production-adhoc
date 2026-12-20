@@ -1,0 +1,86 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "person_model-ref.jpeg"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "P02_mask_clothes_rgba.png"
+    }
+  },
+  "3": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "garment_cardigan_only.jpeg"
+    }
+  },
+  "4": {
+    "class_type": "CatVTONWrapper",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "mask": [
+        "2",
+        1
+      ],
+      "refer_image": [
+        "3",
+        0
+      ],
+      "mask_grow": 2,
+      "mixed_precision": "fp16",
+      "seed": 12345,
+      "steps": 40,
+      "cfg": 2.5
+    }
+  },
+  "5": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "P02_composite_mask_rgba.png"
+    }
+  },
+  "6": {
+    "class_type": "LayerUtility: ImageBlendAdvance V3",
+    "inputs": {
+      "layer_image": [
+        "4",
+        0
+      ],
+      "background_image": [
+        "1",
+        0
+      ],
+      "layer_mask": [
+        "5",
+        1
+      ],
+      "invert_mask": false,
+      "blend_mode": "normal",
+      "opacity": 100,
+      "x_percent": 50.0,
+      "y_percent": 50.0,
+      "mirror": "None",
+      "scale": 1.0,
+      "aspect_ratio": 1.0,
+      "rotate": 0.0,
+      "transform_method": "lanczos",
+      "anti_aliasing": 0
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "6",
+        0
+      ],
+      "filename_prefix": "P02/result"
+    }
+  }
+}

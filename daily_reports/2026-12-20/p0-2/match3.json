@@ -1,0 +1,43 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Dress the person in image 1 in the white button-front cardigan shown in image 2. Keep their face, hair, hands, pose and the background exactly the same.",
+  "inputs": [
+    {
+      "path": "person3.png",
+      "sha256": "f5212d88eb77209e1e36f349a3ee81b0a3004e1e1bdef7d0baebb766e7ba7dbc"
+    },
+    {
+      "path": "clothing-test.jpeg",
+      "sha256": "0af978aff25e6331884d27a510ff94368f741dcc906410d456e14839fc794d14"
+    }
+  ],
+  "output": "match3.jpg",
+  "sha256": "c8316be4c88bd76ea2bcd8c45bfbeabe7f7873469b5c2b0a12374b4478abd969",
+  "seconds": 13.3,
+  "usage": {
+    "total_tokens": 4243,
+    "total_input_tokens": 2277,
+    "input_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 2240
+      },
+      {
+        "modality": "text",
+        "tokens": 37
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 846,
+    "initial_input_tokens": 2277
+  },
+  "store": false
+}

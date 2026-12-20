@@ -1,0 +1,43 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Change the upper body clothing on the right person to match the white cardigan on the left. Keep the right person face, hair, pose and background unchanged. Image 1 is the left garment reference and image 2 is the right person. Return the right person only.",
+  "inputs": [
+    {
+      "path": "clothing-test.jpeg",
+      "sha256": "0af978aff25e6331884d27a510ff94368f741dcc906410d456e14839fc794d14"
+    },
+    {
+      "path": "model-ref.jpeg",
+      "sha256": "2040dde3fc8f477b1bef362bbd4a0e54c1df45b28e5a7b08a1010b2d46ea1bfa"
+    }
+  ],
+  "output": "P04.jpg",
+  "sha256": "04f960a513a077124d76ea8485d510336c4769d5600552647fcfd02cbcfb79a0",
+  "seconds": 13.3,
+  "usage": {
+    "total_tokens": 4352,
+    "total_input_tokens": 2295,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 55
+      },
+      {
+        "modality": "image",
+        "tokens": 2240
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 937,
+    "initial_input_tokens": 2295
+  },
+  "store": false
+}
