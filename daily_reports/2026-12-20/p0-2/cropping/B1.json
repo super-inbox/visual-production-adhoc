@@ -1,0 +1,43 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Edit image 1. Replace only the upper garment with the exact cardigan from image 2. Keep it closed, no visible inner garment. Match the neckline, buttons, knit, cuffs and hem tab. Preserve the person, face, hair, pose, hands, lower clothing, framing and background of image 1. Return a single photorealistic image.",
+  "inputs": [
+    {
+      "path": "../ref1.jpeg",
+      "sha256": "2040dde3fc8f477b1bef362bbd4a0e54c1df45b28e5a7b08a1010b2d46ea1bfa"
+    },
+    {
+      "path": "isolated.jpg",
+      "sha256": "441ce2642e9938cc35e3ba4a3796c13c71f74dca86f956daa8ca11f59fba3ec9"
+    }
+  ],
+  "output": "B1.jpg",
+  "sha256": "cdadafc6ab234abcf85459d5c86ed7cc3d3f1e2a0dc050e1352c3cbc54c0406b",
+  "seconds": 13.9,
+  "usage": {
+    "total_tokens": 4491,
+    "total_input_tokens": 2312,
+    "input_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 2240
+      },
+      {
+        "modality": "text",
+        "tokens": 72
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 1059,
+    "initial_input_tokens": 2312
+  },
+  "store": false
+}
