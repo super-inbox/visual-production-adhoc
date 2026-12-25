@@ -1,0 +1,112 @@
+[
+  {
+    "id": "B1",
+    "file": "cardigan-B1.jpg",
+    "sha256": "feec88e1e56cc7c62bd098565d5871031d88672638e26296072a15974dcddafd",
+    "seconds": 11.92,
+    "tokens": 4069,
+    "outside_pixels": 973065,
+    "changed": 0,
+    "mae": 0.0
+  },
+  {
+    "id": "B2",
+    "file": "cardigan-B2.jpg",
+    "sha256": "1383385ae2404aaeb8a6023a8343ab015630c553b032b1a83c6b08bb25a07e33",
+    "seconds": 21.4,
+    "tokens": 5773,
+    "outside_pixels": 973065,
+    "changed": 881917,
+    "mae": 2.155
+  },
+  {
+    "id": "B3",
+    "file": "cardigan-B3.jpg",
+    "sha256": "b71406ba88c151751773c607ef230d6ec33fc01e672cebdedc0f30861c7df5e5",
+    "seconds": 19.09,
+    "tokens": 4479,
+    "outside_pixels": 973065,
+    "changed": 882280,
+    "mae": 2.136
+  },
+  {
+    "id": "B4",
+    "file": "B4.jpg",
+    "sha256": "8ea5a56d642a563e975298df4a4e6e3b38804441d0993044f6275540c2d1ed1e",
+    "seconds": 26.71,
+    "tokens": 5482,
+    "outside_pixels": 973065,
+    "changed": 880403,
+    "mae": 2.198
+  },
+  {
+    "id": "B5",
+    "file": "B5.jpg",
+    "sha256": "7b7820edbf0fed40eb5a3a0e892da553b5e56678d95089604dcb7e4995c661c4",
+    "seconds": 16.02,
+    "tokens": 4026,
+    "outside_pixels": 973065,
+    "changed": 887920,
+    "mae": 2.343
+  },
+  {
+    "id": "L1",
+    "file": "L1-fixed.png",
+    "sha256": "0f00f618bf31fce46692e01842e7d70c1d40a03171d578eb4a25d7f99ffc4772",
+    "seconds": 33.09,
+    "tokens": 6240,
+    "outside_pixels": 973065,
+    "changed": 0,
+    "mae": 0.0
+  },
+  {
+    "id": "L2",
+    "file": "L2-fixed.png",
+    "sha256": "e52567a88cbaf49e4ac8998b43210bfae68b4142ef2cbf815dc275f46b3858f5",
+    "seconds": 20.69,
+    "tokens": 5252,
+    "outside_pixels": 973065,
+    "changed": 0,
+    "mae": 0.0
+  },
+  {
+    "id": "L3",
+    "file": "L3-fixed.png",
+    "sha256": "c383ef1d565a074fdee06905831fb37e7785a9747fe1b910de3939bd7b3ec72d",
+    "seconds": 31.14,
+    "tokens": 5309,
+    "outside_pixels": 973065,
+    "changed": 0,
+    "mae": 0.0
+  },
+  {
+    "id": "F1",
+    "file": "F1.jpg",
+    "sha256": "6ca9c49692587904fb2fb4b5d4dd378800bc49ba212f2557f64a505399985e8f",
+    "seconds": 20.72,
+    "tokens": 4873,
+    "outside_pixels": 973065,
+    "changed": 821274,
+    "mae": 1.382
+  },
+  {
+    "id": "F2",
+    "file": "F2.jpg",
+    "sha256": "b7a6b98914716010b736cc09181b1551c8b85e79d5e6d33dd73d4a4e9d67367c",
+    "seconds": 29.53,
+    "tokens": 5984,
+    "outside_pixels": 973065,
+    "changed": 821093,
+    "mae": 1.323
+  },
+  {
+    "id": "F3",
+    "file": "F3.jpg",
+    "sha256": "68726da29b5d12ecb362505456fa75076960982e5c9104ab1a389654eb117e2e",
+    "seconds": 28.91,
+    "tokens": 6121,
+    "outside_pixels": 973065,
+    "changed": 806734,
+    "mae": 1.233
+  }
+]

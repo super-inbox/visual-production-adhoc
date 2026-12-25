@@ -1,0 +1,48 @@
+{
+  "request": {
+    "engine": "gemini-nano-banana-3",
+    "instruction": "把图1人物上衣换成图2同款白色开衫，扣好，保留黄色袖口、门襟七颗黄扣和尖角下摆两颗黄扣，不露内搭或腰部皮肤。保留人物、姿势、下装、背景和构图。返回一张真实照片。 图1负责人物身份、发型、姿势、下装和环境。图2只提供开衫的衣料、版型、扣位和袖口，不迁移模特架和豹纹裙。",
+    "inputs": [
+      {
+        "path": "projects/2026-08-28-client-006-fashion-model-swap/client-brief/model-refs/6cc7352a-72cf-4c85-b401-a34e20341905.jpeg",
+        "sha256": "77e948be345df3c771a9982fc785c5c40fd3f851119e23376b79f9f82a97b5e2"
+      },
+      {
+        "path": "projects/2026-08-28-client-006-fashion-model-swap/client-brief/clothing-test.jpeg",
+        "sha256": "0af978aff25e6331884d27a510ff94368f741dcc906410d456e14839fc794d14"
+      }
+    ]
+  },
+  "file": "B5.jpg",
+  "sha256": "7b7820edbf0fed40eb5a3a0e892da553b5e56678d95089604dcb7e4995c661c4",
+  "seconds": 16.02,
+  "size": [
+    864,
+    1157
+  ],
+  "usage": {
+    "total_tokens": 4026,
+    "total_input_tokens": 2354,
+    "input_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 2240
+      },
+      {
+        "modality": "text",
+        "tokens": 114
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 552,
+    "initial_input_tokens": 2354
+  }
+}

@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S05 · 开衫下摆验收</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ed;color:#202e2c;font:15px/1.55 system-ui;margin:auto;max-width:1440px;padding:3vw}header,nav,.line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.line{justify-content:space-between}small{letter-spacing:.14em;color:#52685d}h1{font:600 clamp(28px,4vw,52px) Georgia,serif;letter-spacing:-.03em;margin:10px 0}button,select,input{padding:10px;border-radius:6px;border:1px solid #b8c7bd;background:#fff;color:inherit;cursor:pointer;font:inherit}button.on,#export{background:#18483d;color:white}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}article{padding:12px;background:white;border-radius:10px;min-width:0}img{width:100%;display:block;cursor:zoom-in;margin:9px 0}img.detail{aspect-ratio:320/185;object-fit:cover;object-position:50% 60%}div.clip{aspect-ratio:320/185;overflow:hidden;margin:12px 0;position:relative}div.clip img{position:absolute;width:270%;left:-85%;top:-316.76%;margin:0}#grid.full img{max-height:62vh;object-fit:contain}label{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}select{padding:5px}input{width:100%;margin-top:9px}p{margin:14px 0}dialog{width:97vw;height:97vh;background:#17201f;border:0;padding:0;color:white}dialog div{display:flex;justify-content:center;gap:10px}dialog img{width:auto;max-width:48%;height:86vh;object-fit:contain}dialog button{position:sticky;top:2px;left:90%}#hint{border-left:3px solid #b69338;padding-left:12px}a{color:#18483d} @media(max-width:760px){#grid{grid-template-columns:1fr}dialog div{flex-direction:column}dialog img{max-width:100%;height:42vh}body{padding:16px}}
+</style>
+<small>VISUAL PRODUCTION　 /　 S05　 ·　 25 DEC 2026</small>
+<header><h1>开衫下摆 · 修复验收</h1><div><span id="count"></span>　<button id="export">导出判定</button></div></header>
+<nav><button id="repair" class="on">修复对照 · 6</button><button id="base">B 组复测 · 5</button><button id="full">看整图</button><button id="reveal">揭示方法</button></nav>
+<p id="hint"></p><main id="grid"></main>
+<p>点击图片将 B1 原图和当前成图并排放大。逐项判断，全部通过才算修复成功。关闭页面前请导出，判定仅存在当前页面。</p>
+<a href="https://github.com/super-inbox/visual-production-adhoc/blob/main/daily_reports/2026-12-25/report.md">实验记录与难度分级 ↗</a>
+<dialog><button>关闭 ×</button><div><img alt="原始 B1"><img alt="当前样本"></div></dialog>
+<script>
+const rows=/*DATA*/,q=s=>document.querySelector(s),scores={},modal=q('dialog');
+let repair=true,full=false,reveal=false;
+const checks=['下摆合拢，无露肤或内搭','下摆双扣竖排，保留尖角','上方七扣、袖口和人物保持'];
+function show(src){modal.querySelectorAll('img')[0].src=rows[0].src;modal.querySelectorAll('img')[1].src=src;modal.showModal()}
+q('dialog button').onclick=()=>modal.close()
+function count(){q('#count').textContent='已审 '+Object.values(scores).filter(s=>checks.every(c=>s[c])).length+' / 11'}
+function render(){
+ q('#grid').replaceChildren();q('#grid').className=full?'full':''
+ q('#repair').classList.toggle('on',repair);q('#base').classList.toggle('on',!repair)
+ q('#hint').textContent=repair?(reveal?'L 为局部生成后回贴，F 为整图重生成。两组从同一张 B1 出发。MAE 为蒙版外 RGB 平均绝对差。':'六张修复结果已混排，均以 B1 为起点。先看下摆，再切换整图复核其他区域。'):'前 3 张为原实验，后 2 张沿用相同的 B 组输入和指令。'
+ let list=repair?(reveal?rows.slice(5):[9,5,7,8,6,10].map(i=>rows[i])):rows.slice(0,5)
+ list.forEach((r,i)=>{
+ const card=document.createElement('article'),s=scores[r.id]??={sha256:r.sha256}
+ card.innerHTML='<div class="line"><b></b><span></span></div><div class="'+(full?'':'clip')+'"><img></div>'
+ card.querySelector('b').textContent=repair&&!reveal?'样本 0'+(i+1):r.id
+ card.querySelector('span').textContent=repair&&reveal?'MAE '+r.mae+'　'+r.seconds+' s':''
+ let img=card.querySelector('img');img.src=r.src;img.onclick=()=>show(r.src)
+ checks.forEach(c=>{let l=document.createElement('label');l.textContent=c;let a=document.createElement('select');a.innerHTML='<option value="">待审</option><option>通过</option><option>失败</option><option>看不清</option>';a.value=s[c]||'';a.onchange=()=>{s[c]=a.value;count()};l.append(a);card.append(l)})
+ let note=document.createElement('input');note.placeholder='备注';note.value=s.note||'';note.oninput=()=>s.note=note.value;card.append(note)
+ if(reveal&&r.raw){let a=document.createElement('button');a.textContent='查看原始局部生成';a.onclick=()=>show(r.raw);card.append(a)}
+ q('#grid').append(card)
+ });count()
+}
+q('#repair').onclick=()=>{repair=true;render()};q('#base').onclick=()=>{repair=false;render()}
+q('#full').onclick=()=>{full=!full;q('#full').textContent=full?'看下摆':'看整图';render()}
+q('#reveal').onclick=()=>{reveal=!reveal;q('#reveal').textContent=reveal?'恢复盲评':'揭示方法';render()}
+q('#export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(scores,null,2)],{type:'application/json'}));a.download='S05-review.json';a.click()};render()
+</script></html>

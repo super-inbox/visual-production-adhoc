@@ -1,0 +1,44 @@
+{
+  "request": {
+    "engine": "gemini-nano-banana-3",
+    "instruction": "修复照片中白色针织开衫最下方的敞开缺口。将左右分开的两条罗纹下摆搭片拉到正中重叠，把右侧两颗黄色扣子分别穿进左侧两个扣眼并扣紧。最终下摆中央有且只有两颗黄色扣子，竖直排列在原门襟扣列正下方，下摆合为向下的尖角，无外露扣眼或三角开口，不露腰肤和内搭。保留上方门襟及已有扣数、衣服款式、腰带、人物、姿势、背景与构图。只有下摆允许变化，镜头不动，返回一张与输入同尺寸的照片。",
+    "inputs": [
+      {
+        "path": "../outputs/cardigan-B1.jpg",
+        "sha256": "feec88e1e56cc7c62bd098565d5871031d88672638e26296072a15974dcddafd"
+      }
+    ]
+  },
+  "file": "F1.jpg",
+  "sha256": "6ca9c49692587904fb2fb4b5d4dd378800bc49ba212f2557f64a505399985e8f",
+  "seconds": 20.72,
+  "size": [
+    864,
+    1157
+  ],
+  "usage": {
+    "total_tokens": 4873,
+    "total_input_tokens": 1268,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 148
+      },
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2485,
+    "initial_input_tokens": 1268
+  }
+}
