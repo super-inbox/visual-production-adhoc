@@ -1,0 +1,60 @@
+{
+  "request": {
+    "engine": "gemini-nano-banana-3",
+    "instruction": "参考这些挂画，设计一幅原创黑底木框螺钿羊，正面坐姿，两个卷角，浅香槟色，前蹄捧一朵小红梅。图案简洁，保留黑底留白。正视完整木框，无手、文字或标志。出一张方形产品照。 图1至5共同提供薄片贝壳拼接材质、黑色接缝及木框质感。羊的姿势和颜色听文字要求，不照搬示例构图。",
+    "inputs": [
+      {
+        "path": "projects/2026-09-22-sheep-shell/client-brief/1.jpg",
+        "sha256": "c8da35562738a0ca8ff7467db6c3be4946d03a0b25889dccdd45a9ea03cd9b78"
+      },
+      {
+        "path": "projects/2026-09-22-sheep-shell/client-brief/2.jpg",
+        "sha256": "5c089d3163569bd40471fad6d5008a35ab6437d70ae3d9e02818d8b9c19798c8"
+      },
+      {
+        "path": "projects/2026-09-22-sheep-shell/client-brief/3.jpg",
+        "sha256": "c8da35562738a0ca8ff7467db6c3be4946d03a0b25889dccdd45a9ea03cd9b78"
+      },
+      {
+        "path": "projects/2026-09-22-sheep-shell/client-brief/4.jpg",
+        "sha256": "1fde8e92f7d79392b10ba12b1f2a1bf769daafdf7132e19d477bd8966c152a1c"
+      },
+      {
+        "path": "projects/2026-09-22-sheep-shell/client-brief/5.jpg",
+        "sha256": "3e82bd0640ae6a79ce89c60a7c8c8049ee859c0a4bba9729822bed03b2e5e339"
+      }
+    ]
+  },
+  "file": "shell-B2.jpg",
+  "sha256": "523e4c738a86013621a14dd600425c6ee63b1b0fe881f6cae3048f1493c3e739",
+  "seconds": 24.46,
+  "size": [
+    1024,
+    1024
+  ],
+  "usage": {
+    "total_tokens": 9808,
+    "total_input_tokens": 5707,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 107
+      },
+      {
+        "modality": "image",
+        "tokens": 5600
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2981,
+    "initial_input_tokens": 5707
+  }
+}

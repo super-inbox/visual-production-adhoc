@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多参考图实验 · 逐图验收</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5f0;color:#202e29;font:15px/1.55 system-ui;margin:auto;max-width:1500px;padding:2vw}h1{font:600 clamp(22px,3vw,42px) Georgia,serif;margin:10px 0}small{letter-spacing:2px;color:#587463}button,select,input{padding:9px;border:1px solid #bdc8be;background:white;color:inherit;border-radius:6px;cursor:pointer;font:inherit}button.active,#download{background:#194839;color:white}nav,header,#refs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}header{justify-content:space-between}#refs img{height:130px;max-width:28%;object-fit:contain}img{cursor:zoom-in}#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}article{background:white;padding:12px;border-radius:10px;min-width:0}article img{width:100%;height:min(41vw,510px);object-fit:contain;background:#efefec}article div{display:flex;justify-content:space-between;align-items:center}input{width:100%;margin-top:7px}dialog{width:96vw;height:96vh;background:#222;border:0;padding:0;overflow:auto}dialog img{display:block;margin:auto;max-width:100%;height:94vh;object-fit:contain}dialog img.big{max-width:none;height:auto;cursor:zoom-out}dialog button{position:fixed;right:4vw;top:5vh}#criteria{color:#16553d;font-weight:600}summary{cursor:pointer} @media(max-width:760px){#cards{grid-template-columns:1fr}article img{height:70vh}}
+</style>
+<small>VISUAL PRODUCTION　/　25 DEC 2026　 ·　 NANO BANANA 3</small>
+<header><h1>多参考图  /  逐图验收</h1><div><span id="count"></span>　<button id="mode">揭示 A / B</button> <button id="download">导出判定</button></div></header>
+<nav></nav><p id="brief"></p><div id="refs"></div><p id="criteria"></p>
+<p>点击图片放大，再点看原尺寸。请按全部要求判定。盲评顺序固定，揭示后上排 A、下排 B。关闭前请导出。</p>
+<div id="cards"></div><dialog><button>关闭 ×</button><img></dialog>
+<script>
+const data=__DATA__,q=s=>document.querySelector(s),scores={};let index=0,openAB=false;
+const modal=q('dialog'),big=q('dialog img');q('dialog button').onclick=()=>modal.close();big.onclick=()=>big.classList.toggle('big');
+function zoom(img){img.onclick=()=>{big.className='';big.src=img.src;modal.showModal();modal.scrollTo(0,0)}}
+function count(){q('#count').textContent='已审 '+Object.values(scores).filter(s=>s.verdict).length+' / '+data.length*6}
+data.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t.title;b.onclick=()=>{index=i;draw()};q('nav').append(b)})
+function draw(){
+ const t=data[index];document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===index));
+ q('#brief').textContent=t.A+(openAB?'　B 追加 · '+t.B.slice(t.A.length):'');q('#criteria').textContent=t.checks.join('　 /　 ');
+ q('#refs').replaceChildren();t.refs.forEach((s,i)=>{let img=new Image;img.src=s;img.alt='图'+(i+1);zoom(img);q('#refs').append(img)})
+ q('#cards').replaceChildren();let rows=[...t.rows];if(openAB)rows.sort((a,b)=>a.key.localeCompare(b.key));
+ rows.forEach((r,i)=>{let el=document.createElement('article');el.innerHTML='<img><div><b></b><select><option value="">待审</option><option>通过</option><option>拒收</option><option>待复核</option></select></div><input placeholder="缺陷位置、原因或备注">';let img=el.querySelector('img');img.src=r.src;img.alt='样本'+(i+1);zoom(img);el.querySelector('b').textContent=(openAB?r.key:'样本 0'+(i+1))+' · '+r.size.join('×');let sel=el.querySelector('select'),note=el.querySelector('input');let v=scores[r.key]??={sha256:r.sha256,verdict:'',note:''};sel.value=v.verdict;note.value=v.note;sel.onchange=()=>{v.verdict=sel.value;count()};note.oninput=()=>v.note=note.value;q('#cards').append(el)})
+ count()
+}
+q('#mode').onclick=()=>{openAB=!openAB;q('#mode').textContent=openAB?'恢复盲评':'揭示 A / B';draw()}
+q('#download').onclick=()=>{let a=document.createElement('a');a.download='nb3-review.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(scores,null,2)],{type:'application/json'}));a.click()};draw()
+</script></html>

@@ -1,0 +1,85 @@
+[
+  {
+    "id": "shell",
+    "title": "螺钿羊",
+    "A": "参考这些挂画，设计一幅原创黑底木框螺钿羊，正面坐姿，两个卷角，浅香槟色，前蹄捧一朵小红梅。图案简洁，保留黑底留白。正视完整木框，无手、文字或标志。出一张方形产品照。",
+    "B": "参考这些挂画，设计一幅原创黑底木框螺钿羊，正面坐姿，两个卷角，浅香槟色，前蹄捧一朵小红梅。图案简洁，保留黑底留白。正视完整木框，无手、文字或标志。出一张方形产品照。 图1至5共同提供薄片贝壳拼接材质、黑色接缝及木框质感。羊的姿势和颜色听文字要求，不照搬示例构图。",
+    "checks": [
+      "不规则薄贝片与黑缝",
+      "正坐双角捧红梅",
+      "黑底木框完整无手无字"
+    ],
+    "inputs": [
+      {
+        "path": "projects/2026-09-22-sheep-shell/client-brief/1.jpg",
+        "sha256": "c8da35562738a0ca8ff7467db6c3be4946d03a0b25889dccdd45a9ea03cd9b78"
+      },
+      {
+        "path": "projects/2026-09-22-sheep-shell/client-brief/2.jpg",
+        "sha256": "5c089d3163569bd40471fad6d5008a35ab6437d70ae3d9e02818d8b9c19798c8"
+      },
+      {
+        "path": "projects/2026-09-22-sheep-shell/client-brief/3.jpg",
+        "sha256": "c8da35562738a0ca8ff7467db6c3be4946d03a0b25889dccdd45a9ea03cd9b78"
+      },
+      {
+        "path": "projects/2026-09-22-sheep-shell/client-brief/4.jpg",
+        "sha256": "1fde8e92f7d79392b10ba12b1f2a1bf769daafdf7132e19d477bd8966c152a1c"
+      },
+      {
+        "path": "projects/2026-09-22-sheep-shell/client-brief/5.jpg",
+        "sha256": "3e82bd0640ae6a79ce89c60a7c8c8049ee859c0a4bba9729822bed03b2e5e339"
+      }
+    ]
+  },
+  {
+    "id": "pearl",
+    "title": "珠绣羊 · 羊羊得亿",
+    "A": "参考这些挂画，做一张原创喜庆珍珠红金珠绣羊方形产品照。顶部准确写“羊羊得亿”，小羊穿红马甲侧坐在一个金元宝上，回头拿红钱袋。画面简洁，完整浅木框，无灯笼、品牌、水印或其他字。",
+    "B": "参考这些挂画，做一张原创喜庆珍珠红金珠绣羊方形产品照。顶部准确写“羊羊得亿”，小羊穿红马甲侧坐在一个金元宝上，回头拿红钱袋。画面简洁，完整浅木框，无灯笼、品牌、水印或其他字。 图1至4只参考珍珠羊毛、红金珠饰、浅木框和节庆风格。文字内容、坐姿及道具按本次要求，不复制参考里的字或构图。",
+    "checks": [
+      "羊羊得亿逐字正确无杂字",
+      "侧坐回头元宝钱袋",
+      "珍珠红金完整框无灯笼标志"
+    ],
+    "inputs": [
+      {
+        "path": "projects/2026-09-22-sheep-pearl/client-brief/1.jpg",
+        "sha256": "f20b96fde70edd14510343813fc58f57e5e39d7ec3bb9e1cf6a0fc3353862144"
+      },
+      {
+        "path": "projects/2026-09-22-sheep-pearl/client-brief/2.jpg",
+        "sha256": "29a0767ace8305bb4ec634637c22c305deccd298ad1765438cf2ae2dc61517e9"
+      },
+      {
+        "path": "projects/2026-09-22-sheep-pearl/client-brief/3.jpg",
+        "sha256": "9a36db1464caa7503d7b33cb1994fe033b5af8256771cc1a580c198943b9381e"
+      },
+      {
+        "path": "projects/2026-09-22-sheep-pearl/client-brief/4.jpg",
+        "sha256": "a8caa5a07739e03e5cb9fd709942d3aebbe61c7c362f6739d0655a0237175c94"
+      }
+    ]
+  },
+  {
+    "id": "cardigan",
+    "title": "开衫 S05",
+    "A": "把图1人物上衣换成图2同款白色开衫，扣好，保留黄色袖口、门襟七颗黄扣和尖角下摆两颗黄扣，不露内搭或腰部皮肤。保留人物、姿势、下装、背景和构图。返回一张真实照片。",
+    "B": "把图1人物上衣换成图2同款白色开衫，扣好，保留黄色袖口、门襟七颗黄扣和尖角下摆两颗黄扣，不露内搭或腰部皮肤。保留人物、姿势、下装、背景和构图。返回一张真实照片。 图1负责人物身份、发型、姿势、下装和环境。图2只提供开衫的衣料、版型、扣位和袖口，不迁移模特架和豹纹裙。",
+    "checks": [
+      "黄袖口与7+2扣",
+      "尖角下摆闭合不露腰",
+      "人物下装背景不串纹"
+    ],
+    "inputs": [
+      {
+        "path": "projects/2026-08-28-client-006-fashion-model-swap/client-brief/model-refs/6cc7352a-72cf-4c85-b401-a34e20341905.jpeg",
+        "sha256": "77e948be345df3c771a9982fc785c5c40fd3f851119e23376b79f9f82a97b5e2"
+      },
+      {
+        "path": "projects/2026-08-28-client-006-fashion-model-swap/client-brief/clothing-test.jpeg",
+        "sha256": "0af978aff25e6331884d27a510ff94368f741dcc906410d456e14839fc794d14"
+      }
+    ]
+  }
+]
