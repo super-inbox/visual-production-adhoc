@@ -1,0 +1,168 @@
+[
+  {
+    "id": "01",
+    "outfit": "68fe67d5000000000402b7e7_01",
+    "band": "L1–L2",
+    "items": [
+      "黑色钩花背心",
+      "黑短裤"
+    ],
+    "src": "https://www.modelscope.cn/datasets/lcltopismine3/cloth-eval-bench/resolve/master/work/68fe67d5000000000402b7e7_01/src_person_crop.jpg"
+  },
+  {
+    "id": "02",
+    "outfit": "6a200455000000002202cb7e_01",
+    "band": "L1–L2",
+    "items": [
+      "蓝花旗袍",
+      "深色透袜"
+    ],
+    "src": "https://www.modelscope.cn/datasets/lcltopismine3/cloth-eval-bench/resolve/master/work/6a200455000000002202cb7e_01/src_person_crop.jpg"
+  },
+  {
+    "id": "03",
+    "outfit": "685be90a000000002203fd1b_01",
+    "band": "L1–L2",
+    "items": [
+      "黑高领无袖上衣"
+    ],
+    "src": "https://www.modelscope.cn/datasets/lcltopismine3/cloth-eval-bench/resolve/master/work/685be90a000000002203fd1b_01/src_person_crop.jpg"
+  },
+  {
+    "id": "04",
+    "outfit": "68d65df5000000001301f38f_01",
+    "band": "L1–L2",
+    "items": [
+      "米白细点上衣"
+    ],
+    "src": "https://www.modelscope.cn/datasets/lcltopismine3/cloth-eval-bench/resolve/master/work/68d65df5000000001301f38f_01/src_person_crop.jpg"
+  },
+  {
+    "id": "05",
+    "outfit": "68ba488b000000001d014437_01",
+    "band": "L1–L2",
+    "items": [
+      "黑白女仆裙",
+      "黑色透袜"
+    ],
+    "src": "https://www.modelscope.cn/datasets/lcltopismine3/cloth-eval-bench/resolve/master/work/68ba488b000000001d014437_01/src_person_crop.jpg"
+  },
+  {
+    "id": "06",
+    "outfit": "6a732ffd00000000280034c3_01",
+    "band": "L2–L3",
+    "items": [
+      "蓝白蓬蓬裙",
+      "黑色透袜",
+      "蓝色吊坠项链",
+      "细腕链"
+    ],
+    "src": "https://www.modelscope.cn/datasets/lcltopismine3/cloth-eval-bench/resolve/master/work/6a732ffd00000000280034c3_01/src_person_crop.jpg"
+  },
+  {
+    "id": "07",
+    "outfit": "6a7b09cb0000000028031d5f_01",
+    "band": "L2–L3",
+    "items": [
+      "蓝花旗袍",
+      "手链"
+    ],
+    "src": "https://www.modelscope.cn/datasets/lcltopismine3/cloth-eval-bench/resolve/master/work/6a7b09cb0000000028031d5f_01/src_person_crop.jpg"
+  },
+  {
+    "id": "08",
+    "outfit": "6a818a990000000025004671_01",
+    "band": "L2–L3",
+    "items": [
+      "浅蓝衬衫",
+      "黑色紧身下装",
+      "白尖头高跟鞋",
+      "手链"
+    ],
+    "src": "https://www.modelscope.cn/datasets/lcltopismine3/cloth-eval-bench/resolve/master/work/6a818a990000000025004671_01/src_person_crop.jpg"
+  },
+  {
+    "id": "09",
+    "outfit": "6a2ea6ef000000002201a8dc_01",
+    "band": "L2–L3",
+    "items": [
+      "白色蕾丝上衣",
+      "白色荷叶边裙"
+    ],
+    "src": "https://www.modelscope.cn/datasets/lcltopismine3/cloth-eval-bench/resolve/master/work/6a2ea6ef000000002201a8dc_01/src_person_crop.jpg"
+  },
+  {
+    "id": "10",
+    "outfit": "68837eb300000000150206c2_01",
+    "band": "L2–L3",
+    "items": [
+      "猫耳蕾丝发箍",
+      "黑白女仆裙"
+    ],
+    "src": "https://www.modelscope.cn/datasets/lcltopismine3/cloth-eval-bench/resolve/master/work/68837eb300000000150206c2_01/src_person_crop.jpg"
+  },
+  {
+    "id": "11",
+    "outfit": "6a632951000000001c0124d3_01",
+    "band": "L3–L4",
+    "items": [
+      "白色花边发饰",
+      "头纱",
+      "蕾丝手套",
+      "白礼服",
+      "耳钉"
+    ],
+    "src": "https://www.modelscope.cn/datasets/lcltopismine3/cloth-eval-bench/resolve/master/work/6a632951000000001c0124d3_01/src_person_crop.jpg"
+  },
+  {
+    "id": "12",
+    "outfit": "6a7c9545000000002402dfa4_01",
+    "band": "L3–L4",
+    "items": [
+      "灰色开衫",
+      "白翻领衬衫",
+      "波点领结",
+      "格纹百褶裙"
+    ],
+    "src": "https://www.modelscope.cn/datasets/lcltopismine3/cloth-eval-bench/resolve/master/work/6a7c9545000000002402dfa4_01/src_person_crop.jpg"
+  },
+  {
+    "id": "13",
+    "outfit": "6a9440b600000000210268fb_01",
+    "band": "L3–L4",
+    "items": [
+      "白蓝水手上衣",
+      "蓝色领结",
+      "白色百褶裙",
+      "白色过膝袜",
+      "黑乐福鞋",
+      "耳坠",
+      "白色发圈"
+    ],
+    "src": "https://www.modelscope.cn/datasets/lcltopismine3/cloth-eval-bench/resolve/master/work/6a9440b600000000210268fb_01/src_person_crop.jpg"
+  },
+  {
+    "id": "14",
+    "outfit": "685801ee0000000017037acb_01",
+    "band": "L3–L4",
+    "items": [
+      "珍珠发箍",
+      "项链",
+      "粉色手链",
+      "银色手链",
+      "白色吊带裙"
+    ],
+    "src": "https://www.modelscope.cn/datasets/lcltopismine3/cloth-eval-bench/resolve/master/work/685801ee0000000017037acb_01/src_person_crop.jpg"
+  },
+  {
+    "id": "15",
+    "outfit": "6a87c32f000000002c003675_01",
+    "band": "L3–L4",
+    "items": [
+      "白色荷叶边泳装",
+      "方形吊坠项链",
+      "腕饰"
+    ],
+    "src": "https://www.modelscope.cn/datasets/lcltopismine3/cloth-eval-bench/resolve/master/work/6a87c32f000000002c003675_01/src_person_crop.jpg"
+  }
+]

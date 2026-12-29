@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>衣橱拆解 · 90 张盲评</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f4f3ef;color:#202a2a;font:15px/1.55 system-ui;max-width:1640px;padding:22px 3vw}header,nav,.flex{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.flex{justify-content:space-between}h1{font-size:clamp(22px,3vw,36px);margin:6px 0}small{color:#487367;letter-spacing:.1em}button,select,input,textarea{font:inherit;color:inherit;padding:7px 10px;border:1px solid #ccd3cd;background:#fff;border-radius:7px;cursor:pointer}button:hover,.active,#save{background:#155744;color:white}nav{padding:10px 0 14px;border-bottom:1px solid #ccd3cd}#hint{padding:12px 0}#workspace{display:grid;grid-template-columns:minmax(218px,22%) 1fr;gap:15px}#source{align-self:start;position:sticky;top:10px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}article,aside{padding:12px;background:white;border-radius:10px}img{display:block;width:100%;height:clamp(192px,23vw,386px);object-fit:contain;cursor:zoom-in;margin:8px 0}aside img{height:clamp(240px,36vw,510px)}a{color:#155744}label{font-size:13px;display:inline-flex;align-items:center;gap:3px;padding:5px 6px 2px 0}input{accent-color:#155744}textarea{width:100%;resize:vertical;min-height:40px}dialog{background:#152624;color:white;border:none;width:98vw;max-width:none;padding:8px}dialog div{display:flex;justify-content:center;gap:10px}dialog img{width:48%;height:84vh}dialog img:only-child{width:96%}dialog img.big{width:auto;height:auto;max-width:none;cursor:zoom-out}dialog:has(.big) div{display:block}dialog button{position:sticky;top:0}#cases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.pair{display:flex;gap:4px}.pair img{width:49%;height:225px}summary{cursor:pointer}footer{margin-top:23px;border-top:1px solid #ccd3cd;padding:14px 0}#stats{font-variant-numeric:tabular-nums}#hint b{color:#155744} [hidden]{display:none!important}
+@media(max-width:1000px){.grid,#cases{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){body{padding:14px}#workspace,.grid,#cases{grid-template-columns:1fr}#source{position:static}img{height:340px}dialog div{display:block}dialog img{height:40vh;width:100%}nav{gap:6px}#pick{max-width:100%}}
+</style>
+<small>VISUAL PRODUCTION　/　2026.12.29　·　NANO BANANA 3</small>
+<header><h1>衣橱拆解　15 套 × 6 次</h1><div><span id="stats"></span>　<button id="save">导出评审 JSON</button></div></header>
+<nav><button id="trial" class="active">拆件盲评</button><button id="bad">历史幻觉案例</button><button id="prev">←</button><select id="pick"></select><button id="next">→</button><button id="unblind">揭示 A / B 和初审</button></nav>
+<div id="hint"></div><main id="workspace"><aside id="source"></aside><div class="grid" id="cards"></div></main><section id="cases" hidden></section>
+<dialog><button>关闭 ×</button>　点击图片切换原尺寸<div></div></dialog>
+<footer>判定保存在本浏览器，请导出备份。原人像和历史样本通过 ModelScope 加载。<a href="https://github.com/super-inbox/visual-production-adhoc/blob/main/daily_reports/2026-12-29/report.md">实验报告</a> · <a href="https://github.com/super-inbox/visual-production-adhoc/blob/main/daily_reports/2026-12-29/ab/hallucinations.csv">63 条原始判定</a></footer>
+<script src="data.js"></script><script>
+const $=s=>document.querySelector(s),dialog=$('dialog'),key='cloth-ab-1229-v1',scores=JSON.parse(localStorage.getItem(key)||'{}')
+let j=Math.min(14,Math.max(0,(parseInt(location.hash.slice(1))||1)-1)),reveal=false,historyMode=location.hash==='#bad'
+function count(){$('#stats').textContent='已审 '+Object.values(scores).filter(s=>s.verdict).length+' / 90';localStorage.setItem(key,JSON.stringify(scores))}
+function photo(src,ref){let im=new Image;im.referrerPolicy='no-referrer';im.src=src;im.alt='加载图片中，若失败请打开原图链接';im.onclick=()=>{let d=$('dialog div');d.replaceChildren();for(let p of ref?[ref,src]:[src]){let a=new Image;a.referrerPolicy='no-referrer';a.src=p;a.onclick=()=>a.classList.toggle('big');d.append(a)}dialog.showModal();dialog.scrollTo(0,0)};return im}
+$('dialog button').onclick=()=>dialog.close()
+data.cases.forEach((t,i)=>$('#pick').add(new Option('第 '+t.id+' 套　'+t.items[0],i)))
+function render(){
+ history.replaceState(null,'',historyMode?'#bad':'#'+(j+1));$('#pick').value=j;$('#workspace').hidden=historyMode;$('#cases').hidden=!historyMode
+ for(let k of ['prev','next','pick','unblind'])$('#'+k).hidden=historyMode
+ $('#bad').classList.toggle('active',historyMode);$('#trial').classList.toggle('active',!historyMode)
+ if(historyMode){
+ $('#hint').textContent='历史标注共 63 条，涉及 54 套。以下为其中 6 例，左为人像，右为原数据集单品。clean 只描述图像清洁度。'
+ $('#cases').replaceChildren();for(let x of data.bad){let el=document.createElement('article');el.innerHTML='<b></b><div class="pair"></div><p></p><a target="_blank" rel="noopener">原始映射 ↗</a>';el.querySelector('b').textContent=x.name+' · clean='+x.clean;el.querySelector('p').textContent=x.reason;el.querySelector('a').href=x.url;el.querySelector('.pair').append(photo(x.src),photo(x.item,x.src));$('#cases').append(el)}count();return}
+ const t=data.cases[j];$('#hint').innerHTML='<b>只评可见穿戴物。</b> 成对物件算一类，手持物不计。遮挡处不猜款式。点击结果放大对照。'+(reveal?'　'+t.band+' 预筛 · A 直接提取，B 追加逐区定位与去重。':'　组别已隐藏，每套顺序固定。')
+ let s=$('#source');s.innerHTML='<b>输入 '+t.id+'</b>　<a target="_blank" rel="noopener">原图 ↗</a><div></div><b>核对清单</b><p></p>';s.querySelector('a').href=t.src;s.querySelector('div').append(photo(t.src));s.querySelector('p').textContent=t.items.join('、')
+ let grid=$('#cards');grid.replaceChildren()
+ let rows=[...t.rows];if(reveal)rows.sort((a,b)=>a.id.localeCompare(b.id))
+ rows.forEach((r,i)=>{let card=document.createElement('article'),v=scores[r.id]??={};card.innerHTML='<div class="flex"><b></b><select><option value="">待审</option><option>通过</option><option>失败</option><option>复核</option></select></div><div class="box"></div><div class="flags"></div><textarea rows="1" placeholder="漏了什么？哪里改错？"></textarea>'
+ card.querySelector('b').textContent=reveal?r.id:'样本 0'+(i+1);card.querySelector('.box').append(photo('images/'+r.file,t.src))
+ let sel=card.querySelector('select');sel.value=v.verdict||'';sel.onchange=()=>{v.verdict=sel.value;count()}
+ for(let f of ['漏件','多件','细节错','看不清']){let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!v[f];c.onchange=()=>{v[f]=c.checked;count()};l.append(c,f);card.querySelector('.flags').append(l)}
+ let a=card.querySelector('textarea');a.value=v.note||'';a.oninput=()=>{v.note=a.value;count()}
+ if(reveal){let p=document.createElement('p');p.textContent='初审 · '+r.note;card.append(p)}
+ grid.append(card)})
+ count()
+}
+$('#prev').onclick=()=>{j=(j+14)%15;render()};$('#next').onclick=()=>{j=(j+1)%15;render()};$('#pick').onchange=e=>{j=+e.target.value;render()};$('#bad').onclick=()=>{historyMode=true;render()};$('#trial').onclick=()=>{historyMode=false;render()};$('#unblind').onclick=()=>{reveal=!reveal;$('#unblind').textContent=reveal?'恢复盲评':'揭示 A / B 和初审';render()};$('#save').onclick=()=>{let a=document.createElement('a');a.download='cloth-review.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(scores,null,2)],{type:'application/json'}));a.click()};render()
+</script></html>

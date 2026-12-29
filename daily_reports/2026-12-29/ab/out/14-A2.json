@@ -1,0 +1,40 @@
+{
+  "request": {
+    "engine": "gemini-nano-banana-3",
+    "instruction": "请根据这张照片，提取主角实际穿戴且可见的全部服装、鞋袜和穿戴配饰，生成一张白底商品平铺合集。每种单品只出现一次，成对物件放在一起，各件分开不重叠。忠实保留可见的款式、颜色、图案和材质。不要添加没有图像依据的物件。只展示商品，不要人物、身体、模特、场景、手持道具、标注或标题。只返回一张图。",
+    "outfit_id": "685801ee0000000017037acb_01",
+    "input_sha256": "e7b09b21c4e8071faebf9edb1aad8d0161313cf4c97f4ee15400205315028ac4"
+  },
+  "sha256": "8a8775ebcb2c949e9cfe5751787f77d877b9d691eee4c8f0bf15cc76a99c7e17",
+  "file": "14-A2.jpg",
+  "seconds": 18.52,
+  "size": [
+    864,
+    1152
+  ],
+  "usage": {
+    "total_tokens": 4351,
+    "total_input_tokens": 1223,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 103
+      },
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2008,
+    "initial_input_tokens": 1223
+  }
+}
